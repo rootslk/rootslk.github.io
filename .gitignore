@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+private/
+drafts/
+src/content/blog/*.draft.md
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+.content-test-build/

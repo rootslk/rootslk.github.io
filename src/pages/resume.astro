@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, experience, stack } from '../data/site';
+---
+<Base title="Professional overview" description="A printable professional overview of Tharanga Kumara’s architecture, engineering and technical leadership focus.">
+<section class="shell page-hero resume-hero"><p class="eyebrow"><span>ROOTSLK</span> / PROFESSIONAL OVERVIEW</p><h1>Tharanga Kumara<span class="brand-period">.</span></h1><p class="hero-role">{site.title}</p><p class="page-lead">Sri Lanka · Engineering leadership · System architecture · AI-assisted development</p><div class="hero-actions"><button class="button primary print-button" type="button"><Icon name="print" size={18}/> Print overview</button><a class="button secondary" href={'mailto:'+site.email}>Request current CV <Icon name="mail" size={18}/></a></div></section>
+<section class="shell resume-sheet card">
+<h2>Professional focus</h2><p>Designing dependable software, integrating systems and helping teams build sustainable solutions. Focused on practical architecture, engineering standards, security and human-reviewed AI-assisted development.</p>
+<h2>Areas of experience</h2>{experience.map(e=><article class="resume-item"><h3>{e.title}</h3><p>{e.detail}</p></article>)}
+<h2>Technical capabilities</h2><div class="resume-skills">{stack.map(g=><article><h3>{g.name}</h3><p>{g.icons.map(([,label])=>label).join(' · ')}</p></article>)}</div>
+<h2>Qualifications & full CV</h2><p>For current employment details, complete qualifications and certification information, please contact me directly.</p>
+<h2>Contact</h2><div class="footer-links"><a href={'mailto:'+site.email}>{site.email}</a><a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a></div>
+</section>
+<script>document.querySelector('.print-button')?.addEventListener('click',()=>window.print());</script>
+</Base>

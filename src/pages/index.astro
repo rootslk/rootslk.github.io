@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, capabilities, projects, stack, fieldNotes } from '../data/site';
+import { getPublishedPosts, formattedDate } from '../lib/posts';
+const posts = (await getPublishedPosts()).slice(0,3);
+---
+<Base>
+  <section class="shell hero">
+    <div class="hero-copy">
+      <p class="eyebrow hero-kicker"><span class="status-dot"></span> Hello, I'm Tharanga Kumara</p>
+      <h1>Building systems<br/>that <span class="gradient-text">grow well.</span></h1>
+      <p class="hero-role">Technical Team Lead <span>·</span> Solution Architect <span>·</span> AI-Driven Engineer</p>
+      <p class="hero-description">I turn complex problems into reliable software. I combine strong engineering fundamentals, thoughtful architecture and AI-assisted development to help teams create lasting impact.</p>
+      <p class="tagline"><Icon name="leaf" size={17}/>{site.tagline}</p>
+      <div class="hero-actions"><a class="button primary" href="#work">Explore my work <Icon name="arrow" size={19}/></a><a class="button secondary" href="/resume/">Professional overview <Icon name="external" size={16}/></a></div>
+      <div class="hero-socials"><a href={site.github}><Icon name="github" size={19}/> GitHub</a><a href={site.linkedin}><Icon name="linkedin" size={19}/> LinkedIn</a><a href={'mailto:'+site.email}><Icon name="mail" size={19}/> Email</a></div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-top"><span><span class="status-dot"></span> ENGINEERING / FIELD NOTES</span><span>LK · UTC+05:30</span></div>
+      <svg viewBox="0 0 520 380" class="landscape" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e3f5e9"/><stop offset=".6" stop-color="#d9eefa"/><stop offset="1" stop-color="#e9e2fb"/></linearGradient>
+          <linearGradient id="ground" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#83ad97"/><stop offset="1" stop-color="#36756a"/></linearGradient>
+          <linearGradient id="wave" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#75c2a6"/><stop offset=".5" stop-color="#5ea9d4"/><stop offset="1" stop-color="#a18add"/></linearGradient>
+          <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#67899a" opacity=".25"/></pattern>
+          <clipPath id="round"><rect width="520" height="380" rx="19"/></clipPath>
+        </defs>
+        <g clip-path="url(#round)">
+          <rect width="520" height="380" fill="url(#sky)"/><rect width="520" height="380" fill="url(#dotgrid)"/>
+          <circle cx="401" cy="69" r="47" fill="#f4f7e9" opacity=".85"/>
+          <circle cx="401" cy="69" r="59" fill="none" stroke="#c0d5d3" stroke-dasharray="2 8"/>
+          <path d="M0 212Q75 126 153 172T296 222Q362 103 520 172V380H0Z" fill="#adcfcd"/>
+          <path d="M0 244Q85 193 163 238T313 211Q424 149 520 221V380H0Z" fill="#8cbaaf"/>
+          <path d="M0 271Q100 230 183 285T334 268Q422 200 520 267V380H0Z" fill="url(#ground)"/>
+          <g fill="none" stroke="#e6f5ec" opacity=".45" stroke-width="1.1"><path d="M-10 277Q115 225 188 300T337 282Q422 216 535 280"/><path d="M-10 293Q115 241 188 316T337 298Q422 232 535 296"/><path d="M-10 310Q115 258 188 333T337 315Q422 249 535 313"/><path d="M-10 327Q115 275 188 350T337 332Q422 266 535 330"/><path d="M-10 344Q115 292 188 367T337 349Q422 283 535 347"/></g>
+          <g stroke="#285f59" fill="none" stroke-width="5" stroke-linecap="round">
+            <path d="M96 270v-91m0 43-24-20m24 5 30-26m-30 4-13-22"/><path d="M146 266v-58m0 26-18-18m18 12 19-16"/>
+          </g>
+          <g fill="#397f65"><circle cx="96" cy="166" r="31"/><circle cx="73" cy="190" r="26"/><circle cx="123" cy="180" r="29"/><circle cx="146" cy="199" r="22"/><circle cx="165" cy="216" r="17"/></g>
+          <g fill="#64aa82" opacity=".85"><circle cx="86" cy="151" r="17"/><circle cx="103" cy="145" r="20"/><circle cx="132" cy="167" r="14"/><circle cx="66" cy="178" r="12"/></g>
+          <g stroke="#476d90" stroke-width="1.2" fill="none" opacity=".65"><path d="M214 56h65v48h71m-104 18h50v29h102m-191 1h33v37h50m61-85 35-20h82m-68 79h67v32"/><path d="M342 43v30h-42v31m-93-48h-37v35h-35"/></g>
+          <g fill="#f6faf9" stroke="#427f9e" stroke-width="1.5"><circle cx="214" cy="56" r="4"/><circle cx="350" cy="104" r="5"/><circle cx="246" cy="121" r="3.5"/><circle cx="398" cy="151" r="4"/><circle cx="468" cy="84" r="4"/><circle cx="290" cy="189" r="4"/><circle cx="467" cy="195" r="4"/><circle cx="135" cy="91" r="3.5"/></g>
+          <g class="orbit-node" fill="#6e78b8"><circle cx="279" cy="104" r="3.5"/><circle cx="296" cy="150" r="3.5"/><circle cx="425" cy="84" r="3.5"/></g>
+          <path d="M210 288Q289 227 340 280T478 254" stroke="url(#wave)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".95"/><path d="M210 305Q289 244 340 297T478 271" stroke="url(#wave)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+          <g transform="translate(232 226)"><rect width="94" height="52" rx="7" fill="#193d46" stroke="#c4dedb" stroke-width="2"/><rect x="7" y="7" width="80" height="38" rx="3" fill="#24565c"/><path d="m20 21 8 6-8 6m19 0h22" stroke="#a0e6bb" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-12 52h118l-12 10H0Z" fill="#aacbd2"/></g>
+          <g class="float-leaf" fill="#e5edc6" opacity=".9"><path d="M181 99q17-7 23 5-10 6-23-5Z"/><path d="M351 211q12-11 21 0-10 8-21 0Z"/><path d="M436 119q16-6 20 6-11 6-20-6Z"/></g>
+        </g>
+      </svg>
+      <div class="visual-bottom"><div><span class="visual-tag">NATURE × SYSTEMS</span><strong>Technology with purpose.</strong></div><span class="visual-mark">01<span>/</span>04</span></div>
+    </div>
+  </section>
+
+  <div class="shell principle-strip"><span><Icon name="check" size={19}/> Fundamentals first</span><span><Icon name="shield" size={19}/> Security by design</span><span><Icon name="ai" size={19}/> AI with judgment</span><span><Icon name="leaf" size={19}/> Sustainable impact</span></div>
+
+  <section class="shell section" id="about">
+    <SectionHeading number="01" label="What I do" title="Build thoughtfully. Lead intentionally." description="I work across architecture, engineering, automation and people, with the practical goal of making systems easier to trust and maintain." id="heading-about"/>
+    <div class="capability-grid">{capabilities.map(c => <article class={`card capability accent-${c.accent}`}><div class="capability-top"><div class="capability-icon"><Icon name={c.icon} size={25}/></div><span>{c.number}</span></div><h3>{c.name}</h3><p>{c.detail}</p></article>)}</div>
+    <a class="inline-link" href="/about/">More about my approach <Icon name="arrow" size={17}/></a>
+  </section>
+
+  <section class="section section-tint" id="work">
+    <div class="shell"><div class="heading-with-link"><SectionHeading number="02" label="Selected work" title="Ideas made tangible." description="Public repositories and demonstrations you can explore. These are examples, not claims of production deployments." id="heading-work"/><a class="button secondary compact" href={site.github+'?tab=repositories'}>All repositories <Icon name="external" size={15}/></a></div>
+      <div class="project-grid">{projects.map(project => <ProjectCard project={project}/>)}</div>
+      <div class="architecture-banner"><div><p class="eyebrow">ARCHITECTURE LAB / DESIGN PATTERNS</p><h3>From concepts to dependable systems.</h3><p>Illustrative designs in identity, event-driven services and AI collaboration.</p></div><a class="button primary" href="/architecture/">Explore architecture <Icon name="arrow" size={18}/></a></div>
+    </div>
+  </section>
+
+  <section class="shell section" id="toolkit">
+    <SectionHeading number="03" label="Engineering toolkit" title="Tools are a means, not the goal." description="A selection from my engineering toolset. I choose based on the problem, operational context and long-term maintainability." id="heading-toolkit"/>
+    <div class="stack-grid">{stack.map((group) => <article class="card stack-card"><h3>{group.name}</h3><p>{group.description}</p><ul class="tech-icons" aria-label={group.name}>{group.icons.map(([icon,label]) => <li><img src={`/assets/tech/${icon}.svg`} width="42" height="42" loading="lazy" decoding="async" alt="" /><span>{label}</span></li>)}</ul></article>)}</div>
+  </section>
+
+  <section class="section section-tint" id="notes"><div class="shell">
+    <div class="heading-with-link"><SectionHeading number="04" label="Engineering notes" title="Share what we learn." description="Practical articles about the decisions behind software, and the lessons that make our next system better."/><a href="/blog/" class="button secondary compact">Visit the blog <Icon name="arrow" size={16}/></a></div>
+    {posts.length ? <div class="note-grid">{posts.map(post => <article class="card note-card"><p class="eyebrow">{post.data.category}</p><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><span class="muted small-label">{formattedDate(post.data.date)}</span></article>)}</div> : <div class="note-grid">{fieldNotes.slice(0,3).map(note => <article class="card note-card"><p class="eyebrow">{note.category}</p><h3>{note.title}</h3><p>{note.description}</p><span class="coming-soon">Planned article</span></article>)}</div>}
+  </div></section>
+
+  <section class="section shell" id="contact"><div class="contact-panel"><div><p class="eyebrow"><span>05</span> / Let's collaborate</p><h2>Let's solve meaningful problems.</h2><p>I’m interested in architecture, engineering leadership, developer tools, AI-assisted development and sustainable technology.</p></div><div class="contact-actions"><a class="button primary" href={'mailto:'+site.email}><Icon name="mail" size={19}/> Start a conversation <Icon name="arrow" size={17}/></a><a class="button secondary" href={site.linkedin}><Icon name="linkedin" size={18}/> Connect on LinkedIn</a></div></div></section>
+</Base>

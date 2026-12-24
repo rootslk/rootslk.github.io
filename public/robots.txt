@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rootslk.github.io/sitemap-index.xml

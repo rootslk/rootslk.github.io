@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site, experience, capabilities } from '../data/site';
+---
+<Base title="About" description="About Tharanga Kumara, technical team lead and solution architect, rooted in Sri Lanka.">
+<section class="shell page-hero"><p class="eyebrow"><span>ROOTSLK</span> / ABOUT</p><h1>Curiosity.<br/><span class="gradient-text">Craft. Purpose.</span></h1><p class="page-lead">I’m Tharanga Kumara, a technical team lead and solution architect in Sri Lanka. I care about building software that solves real problems and helping teams develop the judgment to keep improving it.</p><div class="hero-actions"><a class="button primary" href="/resume/">Professional overview <Icon name="arrow" size={18}/></a><a class="button secondary" href={'mailto:'+site.email}>Contact me</a></div></section>
+<section class="shell section content-grid"><div><SectionHeading number="01" label="Approach" title="Start with the fundamentals."/><p class="large-copy">Great software begins with understanding the problem. I value clear contracts, small decisions, observability and a team that can explain how its system works.</p><p class="large-copy">I use AI as a powerful collaborator, not a replacement for engineering judgment. Beyond work, nature inspires how I think about sustainable design: adaptability, simplicity and interconnected systems.</p></div><aside class="card quote-card"><Icon name="leaf" size={34}/><blockquote>“Rooted in Sri Lanka. Built for the world.”</blockquote><p>Engineering for people and long-term impact.</p></aside></section>
+<section class="section section-tint"><div class="shell"><SectionHeading number="02" label="Experience" title="The contexts I work in." description="Selected professional focus areas, not a dated employment history."/><div class="experience-list">{experience.map((e,i)=><article class="card experience-item"><span class="timeline-number">{String(i+1).padStart(2,'0')}</span><div><p class="eyebrow">{e.field}</p><h3>{e.title}</h3><p>{e.detail}</p></div></article>)}</div></div></section>
+<section class="shell section"><SectionHeading number="03" label="Principles" title="How I think about engineering."/><div class="capability-grid">{capabilities.map(c=><article class={`card capability accent-${c.accent}`}><div class="capability-icon"><Icon name={c.icon} size={24}/></div><h3>{c.name}</h3><p>{c.detail}</p></article>)}</div></section>
+</Base>

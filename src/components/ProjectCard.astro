@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import type { projects } from '../data/site';
+interface Props { project: typeof projects[number] }
+const { project } = Astro.props;
+---
+<article class={`card project-card accent-${project.accent}`}>
+  <div class="project-top"><span class="project-icon"><Icon name={project.icon} size={27}/></span><span class="small-label">{project.label}</span></div>
+  <h3>{project.title}</h3>
+  <p>{project.detail}</p>
+  <div class="chips">{project.stack.map(s => <span>{s}</span>)}</div>
+  <a class="card-link" href={`https://github.com/rootslk/${project.repo}`}>View repository <Icon name="external" size={15}/></a>
+</article>

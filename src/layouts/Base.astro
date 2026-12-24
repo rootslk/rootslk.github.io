@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean }
+const { title, description = site.description, image = '/assets/share.png', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.brand}` : `${site.name} | ${site.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const currentPath = Astro.url.pathname;
+const nav = [
+  { label: 'Home', href: '/' }, { label: 'Work', href: '/#work' },
+  { label: 'Architecture', href: '/architecture/' },
+  { label: 'Writing', href: '/blog/' }, { label: 'About', href: '/about/' },
+];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" title="RootSLK Engineering Notes" href="/rss.xml" />
+<meta name="theme-color" content="#f5f9f6" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+{noindex && <meta name="robots" content="noindex,follow" />}
+<script is:inline>
+  document.documentElement.classList.add('js');
+  try {
+    const t = localStorage.getItem('rootslk-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch(e) {}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="RootSLK home">
+        <span class="brand-mark"><Icon name="leaf" size={21}/></span><span>root<span class="brand-sl">slk</span><span class="brand-period">.</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        {nav.map(item => <a href={item.href} aria-current={item.href === currentPath ? 'page' : undefined}>{item.label}</a>)}
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="icon-button theme-button" aria-label="Switch color theme"><span class="light-icon"><Icon name="moon" size={20}/></span><span class="dark-icon"><Icon name="sun" size={20}/></span></button>
+        <a class="nav-contact" href="/#contact">Let's talk <Icon name="arrow" size={16}/></a>
+        <button type="button" class="icon-button menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><Icon name="menu" size={22}/></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="/"><span class="brand-mark"><Icon name="leaf" size={19}/></span><span>root<span class="brand-sl">slk</span><span class="brand-period">.</span></span></a><p>Rooted in Sri Lanka. Built for the world.</p></div>
+      <div class="footer-links"><a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href={'mailto:'+site.email}>Email</a><a href="/rss.xml">RSS <Icon name="rss" size={13}/></a></div>
+    </div>
+    <div class="shell footer-bottom"><span>© {new Date().getFullYear()} Tharanga Kumara</span><span>Built with Astro. Powered by curiosity.</span></div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLButtonElement>('.theme-button');
+    const setTheme = (next: 'dark' | 'light') => {
+      root.dataset.theme = next;
+      theme?.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      try { localStorage.setItem('rootslk-theme', next); } catch {}
+    };
+    setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    theme?.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    const menu = document.querySelector<HTMLButtonElement>('.menu-button');
+    const links = document.querySelector<HTMLElement>('.nav-links');
+    function closeMenu() { menu?.setAttribute('aria-expanded', 'false'); menu?.setAttribute('aria-label','Open navigation'); links?.classList.remove('open'); }
+    menu?.addEventListener('click', () => {
+      if (menu.getAttribute('aria-expanded') === 'true') closeMenu();
+      else { menu.setAttribute('aria-expanded','true'); menu.setAttribute('aria-label','Close navigation'); links?.classList.add('open'); }
+    });
+    links?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
+  </script>
+</body>
+</html>

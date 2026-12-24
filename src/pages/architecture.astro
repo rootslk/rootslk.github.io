@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+const patterns = [
+  { title: 'Identity & scoped authorization', description: 'Separate identity from authorization. Validate tokens, evaluate scope and permissions against the requested resource, then audit meaningful actions.', steps: ['Client', 'Identity provider', 'Policy decision', 'Protected service'], accent: 'mint', note: 'Default deny · tenant-aware decisions · auditability' },
+  { title: 'Reliable event-driven workflows', description: 'Decouple producers from consumers, use an idempotency key, and make retry, dead-letter and recovery paths explicit.', steps: ['Producer', 'Event broker', 'Consumer', 'State + outbox'], accent: 'blue', note: 'At-least-once design · bounded retries · recoverability' },
+  { title: 'Human-governed AI collaboration', description: 'Bring specialized agents together through a controlled task boundary. Verify permissions, capture traceable evidence and require review for consequential actions.', steps: ['Human task', 'Orchestrator', 'Agent adapter', 'Reviewed result'], accent: 'purple', note: 'Authority checks · isolation · human review' },
+];
+---
+<Base title="Architecture" description="Illustrative system design patterns for identity, event-driven workflows and governed AI collaboration.">
+<section class="shell page-hero"><p class="eyebrow"><span>ROOTSLK</span> / ARCHITECTURE LAB</p><h1>Make complexity<br/><span class="gradient-text">understandable.</span></h1><p class="page-lead">Architecture is the practice of making good trade-offs under real constraints. These reference patterns are original, illustrative examples for discussion, not descriptions of employer systems or product deployments.</p><a href="#patterns" class="inline-link">Explore the patterns <Icon name="arrow" size={18}/></a></section>
+<section class="shell section" id="patterns"><SectionHeading number="01" label="Reference patterns" title="Start with a clear model."/>
+<div class="pattern-grid">{patterns.map((p,i)=><article class={`card pattern-card accent-${p.accent}`}><p class="eyebrow"><span>{String(i+1).padStart(2,'0')}</span> / ILLUSTRATIVE SYSTEM</p><h3>{p.title}</h3><p>{p.description}</p><ol class="flow-diagram" aria-label={p.title+' conceptual flow'}>{p.steps.map((s)=><li><div class="flow-box">{s}</div><Icon name="arrow" size={19}/></li>)}</ol><div class="pattern-note"><Icon name="shield" size={18}/>{p.note}</div></article>)}</div>
+</section>
+<section class="section section-tint"><div class="shell content-grid"><SectionHeading number="02" label="Review checklist" title="A design is only as good as its failure modes."/><ul class="review-list">{['What boundary owns this decision?','How do we protect data across tenants?','What happens when a dependency fails?','Can we observe and recover from failures?','How can the simplest implementation be extended later?'].map(t=><li><Icon name="check" size={19}/>{t}</li>)}</ul></div></section>
+</Base>

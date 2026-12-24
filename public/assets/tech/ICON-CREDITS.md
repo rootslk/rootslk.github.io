@@ -1,0 +1,1 @@
+Technology tiles extracted from the owner-supplied HTML design. Original logo sources: Devicon (MIT), Simple Icons (CC0), Lobe Icons (MIT), and respective official project marks. Some tiles in the supplied HTML are text-based symbolic tiles, not official logos. All trademarks belong to their respective owners. The landscape footer crop is derived from the supplied HTML.

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { getPublishedPosts, formattedDate } from '../../lib/posts';
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map(post => ({params:{slug:post.id},props:{post}}));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+<section class="shell article-hero"><a class="inline-link" href="/blog/"><Icon name="chevron" size={17} class="rotated"/> All engineering notes</a><p class="eyebrow">{post.data.category} / {formattedDate(post.data.date)}</p><h1>{post.data.title}</h1><p class="page-lead">{post.data.description}</p><div class="chips">{post.data.tags.map(t=><span>{t}</span>)}</div></section>
+<article class="shell article-body prose"><Content/></article>
+</Base>
